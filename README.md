@@ -1,48 +1,55 @@
-# Gemini Web Chat
+# Gemini Launcher
 
-A responsive Gemini-inspired chat website. The model selector is populated dynamically from the models available to the configured Google Gemini API key.
+A React + TypeScript + Vite launcher for Google's official Gemini web app. This project does **not** call the Gemini API, collect API keys, or imitate Google's model access.
+
+## Tech stack
+
+- React 19
+- TypeScript
+- Vite
+- HTML5 and CSS3
 
 ## Requirements
 
-- Node.js 18 or newer
-- A Gemini API key from Google AI Studio
+- Node.js 20.19+ or 22.12+
+- npm
 
 ## Run locally
 
-1. Clone this repository.
-2. Install dependencies:
+```bash
+npm install
+npm run dev
+```
 
-   ```bash
-   npm install
-   ```
+Open the local URL printed by Vite (usually http://localhost:5173).
 
-3. Copy `.env.example` to `.env`.
-4. Put your API key in `.env`:
+## Build for deployment
 
-   ```env
-   GEMINI_API_KEY=your_real_key_here
-   PORT=3000
-   ```
+```bash
+npm run build
+npm run preview
+```
 
-5. Start the app:
+Vite creates the production site in `dist/`. Deploy that folder with any static hosting provider that supports Vite, such as Vercel, Netlify, or GitHub Pages.
 
-   ```bash
-   npm start
-   ```
+## What this project does
 
-6. Open http://localhost:3000.
+- Provides a responsive Gemini-inspired launcher interface.
+- Opens Google's official Gemini app in a new tab.
+- Suggestion cards copy a suggested prompt to the clipboard, then open Gemini.
+- Includes a light/dark theme and collapsible sidebar.
 
-## Model availability
+## Important limitations
 
-The app requests the model list from Google's Gemini API and shows models that support `generateContent`. Availability depends on the API key, project, region, model lifecycle and Google account/API access. This does not mean every Gemini model ever released is available to every key.
+- Google sign-in, chat history, model selection, paid model access, and AI responses all happen on Google's official website.
+- This launcher cannot read your Google account, access Gemini subscription benefits, or run Gemini models itself.
+- It is an independent project and is not affiliated with Google.
 
-## Security
+## Project structure
 
-- Keep the real API key in the server-side `.env` file.
-- Never paste the key into frontend code or commit it to GitHub.
-- The `.env` file is ignored by Git.
-- Before deploying publicly, add authentication, rate limits and usage controls to prevent other people from using your API quota.
-
-## Current scope
-
-Includes text chat, dynamic model discovery, conversation history in the current browser session, mobile layout and dark/light theme. File uploads, image generation, voice and persistent cloud chat history are not implemented yet.
+- `src/App.tsx` — React interface and interactions
+- `src/main.tsx` — React entry point
+- `src/styles.css` — responsive styling
+- `index.html` — Vite HTML entry
+- `vite.config.ts` — Vite configuration
+- `tsconfig*.json` — TypeScript configuration
