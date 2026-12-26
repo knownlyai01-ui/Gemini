@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#131314">
+  <title>Gemini Chat</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <button class="icon-button menu-button" id="menuButton" aria-label="Toggle sidebar">☰</button>
+        <span class="brand">Gemini <span class="brand-dot">✦</span></span>
+      </div>
+      <button class="new-chat-button" id="newChatButton"><span>＋</span> New chat</button>
+      <div class="sidebar-label">RECENT</div>
+      <div class="history-list" id="historyList"></div>
+      <div class="sidebar-bottom">
+        <span class="status-dot"></span>
+        <span id="connectionStatus">Checking connection…</span>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenuButton" aria-label="Open menu">☰</button>
+        <div class="model-wrap">
+          <label class="sr-only" for="modelSelect">Gemini model</label>
+          <select id="modelSelect" disabled><option>Loading models…</option></select>
+          <span class="model-note" id="modelNote"></span>
+        </div>
+        <button class="icon-button" id="themeButton" aria-label="Toggle theme">☼</button>
+      </header>
+
+      <section class="chat-area" id="chatArea">
+        <div class="welcome" id="welcome">
+          <div class="sparkle">✦</div>
+          <h1>Hello, what can I help you with?</h1>
+          <p>Choose an available Gemini model and start a conversation.</p>
+        </div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+      </section>
+
+      <footer class="composer-area">
+        <form class="composer" id="chatForm">
+          <textarea id="promptInput" rows="1" placeholder="Enter a prompt here" aria-label="Message Gemini"></textarea>
+          <div class="composer-actions">
+            <span class="composer-hint">Gemini can make mistakes. Check important info.</span>
+            <button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button>
+          </div>
+        </form>
+        <p class="footer-note">Your API key stays on the server when configured correctly.</p>
+      </footer>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
