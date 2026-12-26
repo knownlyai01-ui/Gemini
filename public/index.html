@@ -21,8 +21,8 @@
         
       </div>
 
-      <div class="recent-heading">Recent</div>
-      <div class="history-list" id="historyList"></div>
+      <div class="recent-heading">Quick access</div>
+      <div class="history-list"><a class="history-item" href="https://gemini.google.com/app" target="_blank" rel="noopener">Official Gemini app ↗</a></div>
 
       <div class="sidebar-footer">
         <button class="nav-action" id="helpButton" title="About this app"><span class="nav-icon">?</span><span class="nav-label">Help & feedback</span></button>
@@ -34,11 +34,7 @@
       <header class="topbar">
         <div class="topbar-left">
           <button class="icon-button mobile-menu" id="mobileMenuButton" aria-label="Open menu">☰</button>
-          <div class="model-picker-wrap">
-            <label class="sr-only" for="modelSelect">Choose Gemini model</label>
-            <select id="modelSelect" disabled><option>Loading models…</option></select>
-            <span class="model-chevron">⌄</span>
-          </div>
+          <div class="model-picker-wrap"><span class="model-static">Gemini</span></div>
           <a class="open-gemini-link" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open official app ↗</a>
         </div>
         <div class="topbar-right">
@@ -58,27 +54,11 @@
             <button class="suggestion-card" data-prompt="Write and explain code for a beginner."><span class="suggestion-icon green">&lt;/&gt;</span><span>Help me with code</span><span class="suggestion-arrow">↗</span></button>
           </div>
         </div>
-        <div class="messages" id="messages" aria-live="polite"></div>\n        <div class="launch-card"><div class="launch-symbol">✦</div><h2>Continue in Google Gemini</h2><p>Choose models, use your Google account, and chat directly on Google’s official website.</p><a class="launch-button" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini <span>↗</span></a><small>Your conversations happen on Google, not inside this launcher.</small></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="launch-card"><div class="launch-symbol">✦</div><h2>Continue in Google Gemini</h2><p>Choose models, use your Google account, and chat directly on Google’s official website.</p><a class="launch-button" href="https://gemini.google.com/app" target="_blank" rel="noopener">Open Gemini <span>↗</span></a><small>Your conversations happen on Google, not inside this launcher.</small></div>
       </section>
 
-      <footer class="composer-area">
-        <form class="composer" id="chatForm">
-          <textarea id="promptInput" rows="1" placeholder="Enter a prompt here" aria-label="Message Gemini"></textarea>
-          <div class="composer-toolbar">
-            <div class="composer-tools">
-              <button type="button" class="tool-button" id="attachButton" title="Attach a text file">＋ <span>Attach</span></button>
-              <input type="file" id="fileInput" accept=".txt,.md,.csv,.json" hidden>
-              <span class="tool-divider"></span>
-              <span class="composer-model-label">✦ <span>Gemini</span></span>
-            </div>
-            <div class="composer-send-area">
-              <span class="composer-hint">Shift + Enter for a new line</span>
-              <button class="send-button" id="sendButton" type="submit" aria-label="Send message" title="Send message">↑</button>
-            </div>
-          </div>
-        </form>
-        <p class="footer-note">Gemini can make mistakes, so double-check it. <span id="connectionStatus">Checking connection…</span></p>
-      </footer>
+      <footer class="composer-area"><p class="footer-note">This page is a launcher only. Sign in and use Gemini on Google’s official website.</p></footer>
     </main>
   </div>
   <div class="toast" id="toast" role="status"></div>
