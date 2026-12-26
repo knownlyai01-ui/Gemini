@@ -1,18 +1,21 @@
 {
-  "name": "gemini-web-chat",
-  "version": "1.0.0",
+  "name": "gemini-launcher",
+  "version": "2.0.0",
   "private": true,
-  "description": "A Gemini-style chat app with dynamically discovered Gemini API models.",
   "type": "module",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js"
-  },
-  "engines": {
-    "node": ">=18"
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "dotenv": "^16.4.7",
-    "express": "^4.21.2"
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5"
   }
 }
