@@ -40,11 +40,11 @@ app.get("/api/models", requireApiKey, async (_req, res) => {
     }
 
     const models = (data.models || [])
-      .filter((model) => (model.supportedGenerationMethods || []).includes("generateContent"))
       .map((model) => ({
         name: model.name,
         displayName: model.displayName || model.name,
         description: model.description || "",
+        supportedGenerationMethods: model.supportedGenerationMethods || [],
         inputTokenLimit: model.inputTokenLimit || null,
         outputTokenLimit: model.outputTokenLimit || null
       }))
@@ -62,6 +62,21 @@ app.post("/api/chat", requireApiKey, async (req, res) => {
 
   if (typeof model !== "string" || !/^models\/[a-zA-Z0-9._-]+$/.test(model)) {
     return res.status(400).json({ error: "Choose a valid model from the model list." });
+  }
+
+  // Only models explicitly advertising generateContent can be used by this text-chat endpoint.
+  try {
+    const listResponse = await fetch(`${API_BASE}/models?key=${encodeURIComponent(API_KEY)}`);
+    const listData = await listResponse.json();
+    const selected = (listData.models || []).find((item) => item.name === model);
+    if (!listResponse.ok || !selected ||
+        !(selected.supportedGenerationMethods || []).includes("generateContent")) {
+      return res.status(400).json({
+        error: "This model is not available for text chat with the current API key. It may require another API or access tier."
+      });
+    }
+  } catch {
+    return res.status(502).json({ error: "Could not verify model availability with Google." });
   }
 
   if (!Array.isArray(contents) || contents.length === 0) {
