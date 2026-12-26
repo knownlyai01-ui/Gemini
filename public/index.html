@@ -3,42 +3,60 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#131314">
+  <meta name="theme-color" content="#f0f4f9">
+  <meta name="description" content="A Gemini-powered AI chat experience.">
   <title>Gemini Chat</title>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-top">
-        <button class="icon-button menu-button" id="menuButton" aria-label="Toggle sidebar">☰</button>
-        <span class="brand">Gemini <span class="brand-dot">✦</span></span>
+      <div class="sidebar-header">
+        <button class="icon-button" id="menuButton" aria-label="Collapse sidebar" title="Collapse sidebar">☰</button>
+        <span class="sidebar-wordmark">Gemini</span>
       </div>
-      <button class="new-chat-button" id="newChatButton"><span>＋</span> New chat</button>
-      <div class="sidebar-label">RECENT</div>
+
+      <div class="sidebar-actions">
+        <button class="nav-action selected" id="newChatButton"><span class="nav-icon">✚</span><span class="nav-label">New chat</span></button>
+        <button class="nav-action" id="searchChatsButton"><span class="nav-icon">⌕</span><span class="nav-label">Search chats</span></button>
+      </div>
+
+      <div class="recent-heading">Recent</div>
       <div class="history-list" id="historyList"></div>
-      <div class="sidebar-bottom">
-        <span class="status-dot"></span>
-        <span id="connectionStatus">Checking connection…</span>
+
+      <div class="sidebar-footer">
+        <button class="nav-action" id="helpButton" title="About this app"><span class="nav-icon">?</span><span class="nav-label">Help & feedback</span></button>
+        <div class="account-row"><div class="account-avatar">G</div><div class="account-copy"><strong>Gemini Chat</strong><span>Personal workspace</span></div></div>
       </div>
     </aside>
 
     <main class="main">
       <header class="topbar">
-        <button class="icon-button mobile-menu" id="mobileMenuButton" aria-label="Open menu">☰</button>
-        <div class="model-wrap">
-          <label class="sr-only" for="modelSelect">Gemini model</label>
-          <select id="modelSelect" disabled><option>Loading models…</option></select>
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobileMenuButton" aria-label="Open menu">☰</button>
+          <div class="model-picker-wrap">
+            <label class="sr-only" for="modelSelect">Choose Gemini model</label>
+            <select id="modelSelect" disabled><option>Loading models…</option></select>
+            <span class="model-chevron">⌄</span>
+          </div>
           <span class="model-note" id="modelNote"></span>
         </div>
-        <button class="icon-button" id="themeButton" aria-label="Toggle theme">☼</button>
+        <div class="topbar-right">
+          <button class="icon-button" id="themeButton" aria-label="Toggle theme" title="Toggle theme">☼</button>
+          <div class="top-avatar" title="Gemini Chat">G</div>
+        </div>
       </header>
 
-      <section class="chat-area" id="chatArea">
+      <section class="conversation" id="chatArea">
         <div class="welcome" id="welcome">
-          <div class="sparkle">✦</div>
-          <h1>Hello, what can I help you with?</h1>
-          <p>Choose an available Gemini model and start a conversation.</p>
+          <div class="greeting-mark">✦</div>
+          <h1><span class="greeting-muted">Hello,</span><br><span class="greeting-gradient">how can I help you today?</span></h1>
+          <div class="suggestions" id="suggestions">
+            <button class="suggestion-card" data-prompt="Explain a difficult topic in simple words, with an example."><span class="suggestion-icon blue">▤</span><span>Help me understand a topic</span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion-card" data-prompt="Give me creative ideas for a project I can make."><span class="suggestion-icon purple">✧</span><span>Give me creative ideas</span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion-card" data-prompt="Help me write and improve a piece of text."><span class="suggestion-icon orange">✎</span><span>Help me write something</span><span class="suggestion-arrow">↗</span></button>
+            <button class="suggestion-card" data-prompt="Write and explain code for a beginner."><span class="suggestion-icon green">&lt;/&gt;</span><span>Help me with code</span><span class="suggestion-arrow">↗</span></button>
+          </div>
         </div>
         <div class="messages" id="messages" aria-live="polite"></div>
       </section>
@@ -46,15 +64,24 @@
       <footer class="composer-area">
         <form class="composer" id="chatForm">
           <textarea id="promptInput" rows="1" placeholder="Enter a prompt here" aria-label="Message Gemini"></textarea>
-          <div class="composer-actions">
-            <span class="composer-hint">Gemini can make mistakes. Check important info.</span>
-            <button class="send-button" id="sendButton" type="submit" aria-label="Send message">↑</button>
+          <div class="composer-toolbar">
+            <div class="composer-tools">
+              <button type="button" class="tool-button" id="attachButton" title="Attach a text file">＋ <span>Attach</span></button>
+              <input type="file" id="fileInput" accept=".txt,.md,.csv,.json" hidden>
+              <span class="tool-divider"></span>
+              <span class="composer-model-label">✦ <span>Gemini</span></span>
+            </div>
+            <div class="composer-send-area">
+              <span class="composer-hint">Shift + Enter for a new line</span>
+              <button class="send-button" id="sendButton" type="submit" aria-label="Send message" title="Send message">↑</button>
+            </div>
           </div>
         </form>
-        <p class="footer-note">Your API key stays on the server when configured correctly.</p>
+        <p class="footer-note">Gemini can make mistakes, so double-check it. <span id="connectionStatus">Checking connection…</span></p>
       </footer>
     </main>
   </div>
+  <div class="toast" id="toast" role="status"></div>
   <script src="/app.js" defer></script>
 </body>
 </html>
