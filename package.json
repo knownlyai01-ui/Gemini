@@ -1,0 +1,18 @@
+{
+  "name": "gemini-web-chat",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Gemini-style chat app with dynamically discovered Gemini API models.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
