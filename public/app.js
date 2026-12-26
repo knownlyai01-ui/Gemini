@@ -84,18 +84,38 @@ async function loadModels() {
     if (!response.ok) throw new Error(data.error || "Could not load models.");
     models = data.models || [];
     modelSelect.replaceChildren();
-    if (!models.length) throw new Error("No text-generation models are available for this API key.");
+    if (!models.length) throw new Error("Google returned no models for this API key.");
 
-    models.forEach((model) => {
-      const option = document.createElement("option");
-      option.value = model.name;
-      option.textContent = model.displayName;
-      option.title = model.description;
-      modelSelect.append(option);
-    });
+    const chatModels = models.filter((model) =>
+      (model.supportedGenerationMethods || []).includes("generateContent")
+    );
+    const otherModels = models.filter((model) =>
+      !(model.supportedGenerationMethods || []).includes("generateContent")
+    );
 
-    modelSelect.disabled = false;
-    modelNote.textContent = models.length + " models";
+    function addModelGroup(label, items, disableNonChat = false) {
+      if (!items.length) return;
+      const group = document.createElement("optgroup");
+      group.label = label;
+      items.forEach((model) => {
+        const option = document.createElement("option");
+        option.value = model.name;
+        option.textContent = model.displayName + (disableNonChat ? " — separate API" : "");
+        option.title = [
+          model.description,
+          "Methods: " + ((model.supportedGenerationMethods || []).join(", ") || "not reported")
+        ].filter(Boolean).join("\\n");
+        option.disabled = disableNonChat;
+        group.append(option);
+      });
+      modelSelect.append(group);
+    }
+
+    addModelGroup("Chat models available to this API key", chatModels);
+    addModelGroup("Other Google models (not usable in this chat yet)", otherModels, true);
+
+    modelSelect.disabled = chatModels.length === 0;
+    modelNote.textContent = chatModels.length + " chat · " + otherModels.length + " other";
     connectionStatus.textContent = "API connected";
   } catch (error) {
     modelSelect.replaceChildren(new Option("Models unavailable", ""));
@@ -107,7 +127,9 @@ async function loadModels() {
 function setBusy(value) {
   busy = value;
   sendButton.disabled = value;
-  modelSelect.disabled = value || models.length === 0;
+  modelSelect.disabled = value || !models.some((model) =>
+    (model.supportedGenerationMethods || []).includes("generateContent")
+  );
   sendButton.textContent = value ? "…" : "↑";
 }
 
