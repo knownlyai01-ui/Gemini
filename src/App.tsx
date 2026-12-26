@@ -15,15 +15,20 @@ export default function App() {
   const [toast, setToast] = useState("");
 
   const openGemini = async (prompt?: string) => {
+    const popup = window.open(GEMINI_URL, "_blank", "noopener,noreferrer");
+    if (!popup) {
+      setToast("Allow pop-ups to open Google Gemini.");
+      window.setTimeout(() => setToast(""), 2800);
+      return;
+    }
     if (prompt) {
       try {
         await navigator.clipboard.writeText(prompt);
         setToast("Prompt copied. Paste it into Gemini.");
       } catch {
-        setToast("Gemini is opening. You can type your prompt there.");
+        setToast("Gemini is open. Type your prompt there.");
       }
     }
-    window.open(GEMINI_URL, "_blank", "noopener,noreferrer");
     window.setTimeout(() => setToast(""), 2800);
   };
 
